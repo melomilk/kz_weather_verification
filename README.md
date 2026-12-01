@@ -2,6 +2,10 @@
 
 **Main finding:** In Kazakhstan, the standard benchmark method says ECMWF's HRES forecasts 2 m temperature better than GraphCast at 1-2 days ahead. Real weather stations say the opposite: GraphCast is about 0.4 °C more accurate. In Germany and the US Northern Plains, both methods agree that GraphCast is better.
 
+![GraphCast minus HRES, scored by the standard benchmark and by real stations](fig4_benchmark_vs_stations.png)
+
+*Below zero means GraphCast is better. In Kazakhstan, the benchmark (grey) puts HRES ahead at days 1-2, while stations (blue) put GraphCast clearly ahead. Bars are 95% intervals.*
+
 ## The question
 
 Weather models are usually scored against a gridded "answer key", not against real thermometers:
@@ -82,9 +86,20 @@ A forecast and the analysis it starts from share many of the same errors, so sco
 
 | File | What it shows |
 |---|---|
-| `figures/fig1_rmse_by_reference.png` | Error vs lead time for each model, scored against ERA5 (dashed) and against stations (solid), for each region |
-| `figures/fig2_kz_era5_bias_map.png` | Where ERA5 runs too warm or too cold at Kazakh stations |
-| `figures/fig3_graphcast_vs_hres.png` | GraphCast minus HRES, scored against ERA5 and against stations, with 95% intervals |
+| `fig4_benchmark_vs_stations.png` | **Main result.** GraphCast minus HRES, scored by the standard benchmark (each model against its own analysis) and against stations, with 95% intervals. Made by `make_reversal_figure.py` from `fair_hres_comparison.csv` |
+| `fig1_rmse_by_reference.png` | Error vs lead time for each model, scored against ERA5 (dashed) and against stations (solid), for each region |
+| `fig2_kz_era5_bias_map.png` | Where ERA5 runs too warm or too cold at Kazakh stations |
+| `fig3_graphcast_vs_hres.png` | GraphCast minus HRES with *both* models scored against ERA5 (not the fair benchmark, since HRES does not start from ERA5) and against stations |
+
+## Result files
+
+| File | What it contains |
+|---|---|
+| `fair_hres_comparison.csv` | GraphCast vs HRES: standard benchmark scoring vs station scoring, with intervals (the main result) |
+| `scores.csv` | Error of every model, region and lead time, against ERA5 and against stations |
+| `rank_comparison.csv` | GraphCast vs HRES and vs Pangu-Weather, with both scored against ERA5 and against stations |
+| `station_level.csv` | ERA5 error at each station |
+| `cold_extremes.csv` | Forecast bias on the coldest winter days |
 
 ## Limitations
 
