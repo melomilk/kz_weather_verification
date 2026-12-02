@@ -1,5 +1,8 @@
 # Does the benchmark pick the right winner? Checking AI weather forecasts against real stations in Kazakhstan
 
+*some preface:* I was interested in continuing my research project on kazakh steppes, but instead of simply continuing my research on land classification/degradation, I was neglecting one factor that (highkey) affects land condition: weather and climate. Kazakhstan is known for its sharply continental (and largely arid or semi-arid) climate. I wanted to know how well forecasts and the datasets used to score them hold up in a place like this, and if having few weather stations makes them less accurate(?). So I used real station observations as the reference and compared regions with dense and sparse station networks.
+one part of my starting idea did not hold up: within each region, the number of nearby stations did not explain how far ERA5 was from the stations. The larger errors in Kazakhstan seem to come at least partly from its climate, since the US Northern Plains, with many stations and a similar climate, show errors almost as large.
+
 **Main finding:** In Kazakhstan, the standard benchmark method says ECMWF's HRES forecasts 2 m temperature better than GraphCast at 1-2 days ahead. Real weather stations say the opposite: GraphCast is about 0.4 °C more accurate. In Germany and the US Northern Plains, both methods agree that GraphCast is better.
 
 ![GraphCast minus HRES, scored by the standard benchmark and by real stations](fig4_benchmark_vs_stations.png)
